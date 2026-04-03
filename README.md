@@ -66,8 +66,8 @@ claude plugin marketplace add phuryn/pm-skills
 # Step 2: Install individual plugins
 claude plugin install pm-toolkit@pm-skills
 claude plugin install pm-product-strategy@pm-skills
-claude plugin install pm-product-discovery@pm-skills 
-claude plugin install pm-market-research@pm-skills 
+claude plugin install pm-product-discovery@pm-skills
+claude plugin install pm-market-research@pm-skills
 claude plugin install pm-data-analytics@pm-skills
 claude plugin install pm-marketing-growth@pm-skills
 claude plugin install pm-go-to-market@pm-skills
