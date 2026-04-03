@@ -63,6 +63,24 @@ including year-over-year growth rates."
 - **Testing**: Can generate test queries and sample data scripts
 - **Script Execution**: Create executable SQL scripts for your database
 
+## Security Best Practices
+
+When generating SQL that incorporates user-supplied values:
+
+1. **Use parameterized queries / prepared statements** — Never concatenate user input directly into SQL strings. Use placeholders (`$1`, `?`, `%s`, or named parameters like `:user_id`) and pass values separately.
+2. **Validate and sanitize inputs** — Check that values match expected types and ranges before using them in queries. Reject unexpected characters in identifiers.
+3. **Apply least-privilege access** — Run queries with database roles that have only the permissions they need. Avoid using admin or superuser accounts for application queries.
+4. **Avoid dynamic table/column names from user input** — If dynamic identifiers are necessary, validate them against an allowlist of known table and column names.
+
+**Example — parameterized query (PostgreSQL):**
+```sql
+-- SAFE: parameterized
+SELECT * FROM users WHERE email = $1 AND status = $2;
+
+-- UNSAFE: string concatenation
+SELECT * FROM users WHERE email = '" + user_input + "';
+```
+
 ## Tips for Best Results
 
 1. **Provide context**: Share your database schema or structure

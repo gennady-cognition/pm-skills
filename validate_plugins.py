@@ -465,12 +465,18 @@ def main():
     """Find and validate all plugins in the collection."""
     # Determine base path
     if len(sys.argv) > 1:
-        base_path = sys.argv[1]
+        base_path = os.path.realpath(sys.argv[1])
     else:
         base_path = os.path.dirname(os.path.abspath(__file__))
 
     if not os.path.isdir(base_path):
         print(f"Error: {base_path} is not a directory")
+        sys.exit(1)
+
+    # Ensure the resolved path doesn't escape outside the intended directory
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    if not base_path.startswith(script_dir):
+        print(f"Error: path must be within the project directory ({script_dir})")
         sys.exit(1)
 
     # Find all plugin directories (those containing .claude-plugin/)
